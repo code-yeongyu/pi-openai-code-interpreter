@@ -34,10 +34,10 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version: 1.5.0
 
       - name: Install dependencies (Bun)
-        run: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile --ignore-scripts
 
       - name: Typecheck and lint
         run: bun run check
@@ -46,7 +46,7 @@ jobs:
         run: bun run test
 
       - name: Dry-run pack
-        run: npm pack --dry-run
+        run: npm pack --dry-run --ignore-scripts
 
   npm-consumer:
     runs-on: ubuntu-latest
@@ -60,6 +60,9 @@ jobs:
 
       - name: Install dependencies (npm)
         run: npm ci --ignore-scripts
+
+      - name: Typecheck npm dependency tree
+        run: npm run typecheck
 
       - name: Run tests
         run: npm test

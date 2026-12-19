@@ -1,5 +1,6 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { afterEach, describe, expect, it } from "vitest";
+
 import openaiCodeInterpreterExtension, {
 	addOpenaiCodeInterpreterToPayload,
 	getCodeInterpreterContainer,

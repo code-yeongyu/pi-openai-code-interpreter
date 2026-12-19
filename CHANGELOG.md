@@ -10,7 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Docs: install from GitHub (`pi install git:github.com/code-yeongyu/pi-openai-code-interpreter`).
-- CI uses Bun 1.4.4 (was 1.4.2).
+- Use Bun 1.5.0's native lint and format commands, with regression fixtures for the previous lint policy.
+- Use the stable TypeScript 7.1.2 compiler and test against pi 1.10.0 and Vitest 5.1.2. The extension's peer ranges and Node.js minimum are unchanged.
 
 ## [0.1.1] - 2026-09-24
 

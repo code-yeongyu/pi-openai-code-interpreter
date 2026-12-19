@@ -28,10 +28,7 @@ It also appends a system-prompt section for Responses sessions indicating native
 The package targets the [`pi`](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent) coding agent. Pi loads extensions from `~/.pi/agent/extensions/`, project `.pi/extensions/`, or via the `--extension` / `-e` CLI flag.
 
 ```bash
-# From npm (once published)
-pi install git:github.com/code-yeongyu/pi-openai-code-interpreter
-
-# From git
+# From GitHub
 pi install git:github.com/code-yeongyu/pi-openai-code-interpreter
 
 # Manual placement
@@ -39,15 +36,17 @@ git clone https://github.com/code-yeongyu/pi-openai-code-interpreter ~/.pi/agent
 cd ~/.pi/agent/extensions/pi-openai-code-interpreter && npm install
 
 # Dev / one-shot test
-pi -e /path/to/pi-anthropic-code-execution/src/index.ts
+pi -e /path/to/pi-openai-code-interpreter/src/index.ts
 ```
 
 After installation, restart pi or run `/reload` inside an interactive session.
 
 ## Development
 
+Use Node.js 22.19+ (22 or 24 in CI). `npm run check` also requires Bun 1.5.0 for its built-in linter and formatter. Bun is not required to load the extension.
+
 ```bash
-npm install
+npm ci --ignore-scripts
 npm test
 npm run typecheck
 npm run check
